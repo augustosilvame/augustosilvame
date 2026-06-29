@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arthur Augusto — Researcher & Analyst</title>
+  <meta name="description" content="Applied researcher working at the intersection of social policy, data analysis, and Black youth empowerment. USP · MIT J-PAL · CLEAR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    /* ─────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --bg:     #F0EBE1;
+      --bg-alt: #E8E2D6;
+      --bg-dim: #DDD7CB;
+      --ink:    #1A1814;
+      --terra:  #B85A22;
+      --forest: #2C4A3E;
+      --sand:   #7A6348;
+      --muted:  #A89880;
+      --border: rgba(122,99,72,0.18);
+    }
+
+    /* ─────────────────────────────────────────
+       RESET
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 2px; }
+
+    /* ─────────────────────────────────────────
+       SIDE NAV DOTS
+    ───────────────────────────────────────── */
+    .side-nav {
+      position: fixed;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 100;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+      position: relative;
+    }
+    .dot:hover  { background: var(--ink); transform: scale(1.3); }
+    .dot.active { background: var(--terra); transform: scale(1.5); }
+
+    .dot::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 18px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .dot:hover::after { opacity: 1; }
+
+    /* ─────────────────────────────────────────
+       TOP BAR
+    ───────────────────────────────────────── */
+    .topbar {
+      position: fixed;
+      top: 0; right: 0; left: 50px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 44px;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(240,235,225,0.97), transparent);
+      pointer-events: none;
+    }
+    .topbar-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--sand);
+      letter-spacing: 2px;
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: auto;
+    }
+    .topbar-name.visible { opacity: 1; }
+
+    /* ─────────────────────────────────────────
+       MAIN / SECTIONS
+    ───────────────────────────────────────── */
+    .main { margin-left: 50px; }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 88px 72px 88px 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .section-inner { max-width: 800px; width: 100%; }
+
+    /* eyebrow label */
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--terra);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .eyebrow::after {
+      content: '';
+      width: 44px; height: 1px;
+      background: var(--terra);
+      opacity: 0.5;
+    }
+
+    /* section heading */
+    .sec-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+    .sec-heading em { font-style: italic; color: var(--terra); }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero { background: var(--bg); }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 5.5vw, 70px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero-headline em { font-style: italic; color: var(--terra); }
+
+    .hero-handle {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--sand);
+      letter-spacing: 2px;
+      margin-bottom: 36px;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--sand);
+      max-width: 560px;
+      margin-bottom: 44px;
+    }
+    .hero-bio strong { color: var(--ink); font-weight: 400; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      padding: 5px 11px;
+      border: 1px solid rgba(122,99,72,0.28);
+      color: var(--sand);
+      letter-spacing: 1px;
+    }
+
+    /* ─────────────────────────────────────────
+       CV / WORK
+    ───────────────────────────────────────── */
+    .cv-section { background: var(--bg-alt); }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cv-card {
+      border: 1px solid var(--border); background: var(--bg);
+      padding: 24px 22px;
+      cursor: pointer;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+    .cv-card:hover { border-color: var(--terra); box-shadow: 0 2px 16px rgba(184,90,34,0.07); }
+    .cv-card.full { grid-column: span 2; }
+
+    .cv-chip {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--forest);
+      letter-spacing: 1.5px;
+      background: rgba(44,74,62,0.1);
+      display: inline-block;
+      padding: 3px 8px;
+      margin-bottom: 12px;
+    }
+
+    .cv-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      color: var(--ink);
+      margin-bottom: 9px;
+      line-height: 1.3;
+    }
+
+    .cv-card-desc {
+      font-size: 13px;
+      color: var(--sand);
+      line-height: 1.68;
+    }
+
+    .cv-more {
+      position: absolute;
+      bottom: 18px; right: 18px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--terra);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .cv-card:hover .cv-more { opacity: 1; }
+
+    /* ─────────────────────────────────────────
+       MEDIA
+    ───────────────────────────────────────── */
+    .media-section { background: var(--bg); }
+
+    .media-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .media-item { display: flex; flex-direction: column; gap: 12px; }
+
+    .media-slot {
+      border: 1px dashed rgba(122,99,72,0.35);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-alt);
+    }
+    .media-slot:hover {
+      border-color: var(--terra);
+      background: rgba(184,90,34,0.04);
+    }
+    .media-slot.filled { border-style: solid; border-color: rgba(122,99,72,0.28); }
+
+    .media-slot video,
+    .media-slot img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .slot-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,24,20,0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.22s;
+      cursor: pointer;
+    }
+    .media-slot.filled:hover .slot-overlay { opacity: 1; }
+
+    .slot-icon { font-size: 26px; color: var(--sand); }
+    .slot-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--sand);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    .slot-sub { font-size: 11px; color: var(--muted); text-align: center; }
+
+    .cap-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--terra);
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .cap-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(139,115,85,0.28);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      padding: 6px 0;
+      width: 100%;
+      outline: none;
+    }
+    .cap-input::placeholder { color: var(--muted); }
+    .cap-input:focus { border-bottom-color: var(--terra); }
+
+    .media-add-btn {
+      margin-top: 26px;
+      background: none;
+      border: 1px solid rgba(139,115,85,0.28);
+      color: var(--sand);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .media-add-btn:hover { border-color: var(--terra); color: var(--terra); }
+
+    .hidden-file { display: none; }
+
+    /* ─────────────────────────────────────────
+       ADVOCACY
+    ───────────────────────────────────────── */
+    .advocacy-section { background: var(--bg-alt); }
+
+    .adv-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(44,74,62,0.28);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .adv-item:last-child { border-bottom: none; }
+    .adv-item:hover .adv-title { color: var(--terra); }
+
+    .adv-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--forest);
+      min-width: 26px;
+      padding-top: 4px;
+    }
+
+    .adv-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 5px;
+      transition: color 0.2s;
+    }
+    .adv-sub { font-size: 13px; color: var(--sand); line-height: 1.65; }
+
+    .adv-arrow {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 16px;
+      padding-top: 6px;
+      transition: transform 0.2s, color 0.2s;
+    }
+    .adv-item:hover .adv-arrow { transform: translateX(4px); color: var(--terra); }
+
+    /* ─────────────────────────────────────────
+       ESCOLA / TRILHA
+    ───────────────────────────────────────── */
+    .escola-section { background: var(--bg); }
+
+    .trilha-block {
+      border-left: 3px solid var(--terra);
+      padding-left: 22px;
+      margin-bottom: 36px;
+    }
+    .trilha-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .trilha-mono {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--terra);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .trilha-desc {
+      font-size: 14px;
+      color: var(--sand);
+      line-height: 1.85;
+      max-width: 520px;
+    }
+
+    .coletivos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .col-card {
+      padding: 18px 20px;
+      border: 1px solid var(--border); background: var(--bg-alt);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .col-card:hover { background: var(--bg-dim); border-color: rgba(122,99,72,0.35); }
+    .col-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .col-desc { font-size: 12px; color: var(--sand); line-height: 1.55; }
+
+    /* ─────────────────────────────────────────
+       FAILURE CV
+    ───────────────────────────────────────── */
+    .failure-section { background: var(--bg-alt); }
+
+    .failure-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--sand);
+      line-height: 1.68;
+      margin-bottom: 40px;
+      max-width: 560px;
+    }
+
+    .failure-item {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+    .failure-what {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--terra);
+      padding-top: 2px;
+    }
+    .failure-lesson { font-size: 13px; color: var(--sand); line-height: 1.65; }
+
+    /* ─────────────────────────────────────────
+       RANDOM FACTS
+    ───────────────────────────────────────── */
+    .random-section { background: var(--bg); }
+
+    .facts-bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .fact-card {
+      border: 1px solid var(--border); background: var(--bg-alt);
+      padding: 26px 22px;
+      transition: border-color 0.22s;
+    }
+    .fact-card:hover { border-color: rgba(200,98,42,0.45); }
+    .fact-card.wide { grid-column: span 2; }
+
+    .fact-icon { font-size: 22px; color: var(--terra); margin-bottom: 14px; display: block; }
+    .fact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .fact-text { font-size: 12px; color: var(--sand); line-height: 1.65; }
+
+    /* ─────────────────────────────────────────
+       CONTACT
+    ───────────────────────────────────────── */
+    .contact-section { background: var(--bg-alt); min-height: 60vh; }
+
+    .contact-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 50px);
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .contact-headline em { font-style: italic; color: var(--terra); }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--sand);
+      text-decoration: none;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--ink); }
+    .clink-label { color: var(--terra); min-width: 80px; }
+
+    /* ─────────────────────────────────────────
+       OVERLAY / MODAL
+    ───────────────────────────────────────── */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(26,24,20,0.5);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .overlay.open { display: flex; }
+
+    .overlay-panel {
+      background: var(--bg);
+      border: 1px solid rgba(122,99,72,0.3);
+      max-width: 620px; width: 100%;
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 46px;
+      position: relative;
+    }
+
+    .overlay-close {
+      position: absolute; top: 18px; right: 20px;
+      background: none; border: none;
+      color: var(--sand);
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .overlay-close:hover { color: var(--ink); }
+
+    .overlay-chip {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--terra);
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+    .overlay-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 22px;
+    }
+    .overlay-body { font-size: 14px; color: var(--sand); line-height: 1.85; }
+    .overlay-body p { margin-bottom: 14px; }
+    .overlay-body p:last-child { margin-bottom: 0; }
+    .overlay-body strong { color: var(--ink); font-weight: 400; }
+    .overlay-body em { color: var(--terra); font-style: italic; }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 700px) {
+      .side-nav { display: none; }
+      .main { margin-left: 0; }
+      .topbar { left: 0; }
+      .section { padding: 70px 28px; }
+      .cv-grid,
+      .coletivos-grid,
+      .facts-bento,
+      .media-grid { grid-template-columns: 1fr; }
+      .cv-card.full { grid-column: span 1; }
+      .fact-card.wide { grid-column: span 1; }
+      .failure-item { grid-template-columns: 1fr; gap: 6px; }
+      .overlay-panel { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Side nav ── -->
+  <nav class="side-nav" aria-label="Page sections">
+    <button class="dot active" data-section="hero"     data-label="intro"    onclick="goTo('hero')"></button>
+    <button class="dot"        data-section="cv"       data-label="work"     onclick="goTo('cv')"></button>
+    <button class="dot"        data-section="media"    data-label="media"    onclick="goTo('media')"></button>
+    <button class="dot"        data-section="advocacy" data-label="advocacy" onclick="goTo('advocacy')"></button>
+    <button class="dot"        data-section="escola"   data-label="escola"   onclick="goTo('escola')"></button>
+    <button class="dot"        data-section="failures" data-label="failures" onclick="goTo('failures')"></button>
+    <button class="dot"        data-section="random"   data-label="random"   onclick="goTo('random')"></button>
+    <button class="dot"        data-section="contact"  data-label="contact"  onclick="goTo('contact')"></button>
+  </nav>
+
+  <!-- ── Top bar ── -->
+  <div class="topbar">
+    <span class="topbar-name" id="topbar-name">ARTHUR AUGUSTO</span>
+  </div>
+
+  <main class="main">
+
+    <!-- ════════════ HERO ════════════ -->
+    <section class="section hero" id="hero">
+      <div class="section-inner">
+        <p class="eyebrow">Arthur Augusto Alves da Silva</p>
+        <h1 class="hero-headline">
+          The evidence exists.<br>
+          The decisions <em>don't</em><br>
+          make themselves.
+        </h1>
+        <p class="hero-handle">RESEARCHER · ANALYST · ACTIVIST · USP · MIT J-PAL</p>
+        <p class="hero-bio">
+          I design monitoring systems, build causal inference research, and turn
+          decentralized data into decisions that matter.
+          From <strong>a reparations agreement in Brumadinho</strong> to
+          <strong>Brazil's largest full-time schooling program</strong>,
+          my work sits at the intersection of rigorous evidence and real policy.
+          The goal is always the same: close the gap between what we know
+          and what gets done.
+        </p>
+        <div class="tag-row">
+          <span class="tag">R · PYTHON · SQL</span>
+          <span class="tag">POWER BI · DAX</span>
+          <span class="tag">CAUSAL INFERENCE</span>
+          <span class="tag">M&amp;E</span>
+          <span class="tag">DIFF-IN-DIFF</span>
+          <span class="tag">USP · MIT J-PAL</span>
+          <span class="tag">UN GLOBAL COMPACT</span>
+          <span class="tag">CLEAR FELLOWSHIP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════ WORK / CV ════════════ -->
+    <section class="section cv-section" id="cv">
+      <div class="section-inner">
+        <p class="eyebrow">Work</p>
+        <h2 class="sec-heading">What I've <em>built</em>.</h2>
+        <div class="cv-grid">
+
+          <div class="cv-card" onclick="openOverlay('ungc')">
+            <span class="cv-chip">UN GLOBAL COMPACT · 2024–25</span>
+            <h3 class="cv-card-title">Data Analyst</h3>
+            <p class="cv-card-desc">Transformed a 350-company sustainability initiative from scattered Excel sheets into a unified evidence-based management system. Benchmark cited by UNHCR, ILO and UNICEF.</p>
+            <span class="cv-more">read more →</span>
+          </div>
+
+          <div class="cv-card" onclick="openOverlay('clear')">
+            <span class="cv-chip">CLEAR · AUG 2024 – PRESENT</span>
+            <h3 class="cv-card-title">Project Assistant &amp; Resident Researcher</h3>
+            <p class="cv-card-desc">Brumadinho reparations monitoring. Pé-de-Meia design evaluation. Rural credit analysis for Garantia Safra. Technical assistance to Cape Verde's strategic development plans.</p>
+            <span class="cv-more">read more →</span>
+          </div>
+
+          <div class="cv-card" onclick="openOverlay('sp')">
+            <span class="cv-chip">SÃO PAULO CITY HALL · 2023–24</span>
+            <h3 class="cv-card-title">Data Analyst Intern</h3>
+            <p class="cv-card-desc">Automated Power BI reports for the city's new contract management system. Data analysis on public procurement efficiency and auctioneer compensation.</p>
+            <span class="cv-more">read more →</span>
+          </div>
+
+          <div class="cv-card" onclick="openOverlay('thesis')">
+            <span class="cv-chip">USP UNDERGRADUATE THESIS · 2025</span>
+            <h3 class="cv-card-title">PEI &amp; Racial Selection</h3>
+            <p class="cv-card-desc">Staggered Diff-in-Diff on Brazil's largest full-time schooling program. Found two Black students per class exit the school. Graded A. R$400k FAPESP follow-up. Under review at <em>World Development</em>.</p>
+            <span class="cv-more">read more →</span>
+          </div>
+
+          <div class="cv-card full" onclick="openOverlay('technical')">
+            <span class="cv-chip">TECHNICAL PRODUCTION · 2025</span>
+            <h3 class="cv-card-title">Monitoring Platforms</h3>
+            <p class="cv-card-desc">PRVN Platform — monitoring Pará's Native Vegetation Recovery Plan (individual consultancy). TCE-ES System — municipal indicators platform for Espírito Santo's Court of Accounts, developed through CLEAR.</p>
+            <span class="cv-more">read more →</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════ MEDIA ════════════ -->
+    <section class="section media-section" id="media">
+      <div class="section-inner">
+        <p class="eyebrow">Media</p>
+        <h2 class="sec-heading">Work in <em>motion</em>.</h2>
+        <p class="media-subtitle">Videos, dashboards, and demos. Click any slot to upload a file.</p>
+
+        <div class="media-grid" id="media-grid">
+
+          <div class="media-item">
+            <div class="media-slot" id="slot-0" onclick="triggerUpload(0)" role="button" aria-label="Upload media slot 1">
+              <i class="ti ti-video slot-icon" aria-hidden="true"></i>
+              <p class="slot-label">CLICK TO UPLOAD</p>
+              <p class="slot-sub">MP4 · MOV · PNG · JPG</p>
+            </div>
+            <div>
+              <span class="cap-label">CAPTION</span>
+              <input class="cap-input" id="cap-0" type="text" placeholder="e.g. Power BI — UN Global Compact fundraising dashboard">
+            </div>
+          </div>
+
+          <div class="media-item">
+            <div class="media-slot" id="slot-1" onclick="triggerUpload(1)" role="button" aria-label="Upload media slot 2">
+              <i class="ti ti-video slot-icon" aria-hidden="true"></i>
+              <p class="slot-label">CLICK TO UPLOAD</p>
+              <p class="slot-sub">MP4 · MOV · PNG · JPG</p>
+            </div>
+            <div>
+              <span class="cap-label">CAPTION</span>
+              <input class="cap-input" id="cap-1" type="text" placeholder="e.g. Power BI — Brumadinho reparations monitoring report">
+            </div>
+          </div>
+
+        </div>
+
+        <button class="media-add-btn" onclick="addSlot()">+ add another slot</button>
+        <input type="file" class="hidden-file" id="file-input" accept="video/*,image/*">
+      </div>
+    </section>
+
+    <!-- ════════════ ADVOCACY ════════════ -->
+    <section class="section advocacy-section" id="advocacy">
+      <div class="section-inner">
+        <p class="eyebrow">Advocacy</p>
+        <h2 class="sec-heading">What I <em>fight for</em>.</h2>
+
+        <div class="adv-item" onclick="openOverlay('climate')">
+          <span class="adv-num">01</span>
+          <div>
+            <p class="adv-title">Climate Justice</p>
+            <p class="adv-sub">Ará and ICLEI. The intersection of race, territory, and climate crisis. The communities displaced by history are the first displaced by rising temperatures.</p>
+          </div>
+          <span class="adv-arrow">→</span>
+        </div>
+
+        <div class="adv-item" onclick="openOverlay('juventude')">
+          <span class="adv-num">02</span>
+          <div>
+            <p class="adv-title">Black Youth</p>
+            <p class="adv-sub">Coletivo Negro Lélia Gonzalez. Coligação dos Coletivos. MNU. Vogue Brasil. Political organization and cultural representation for Black university students.</p>
+          </div>
+          <span class="adv-arrow">→</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════ ESCOLA / TRILHA ════════════ -->
+    <section class="section escola-section" id="escola">
+      <div class="section-inner">
+        <p class="eyebrow">School</p>
+        <h2 class="sec-heading">What I <em>gave back</em>.</h2>
+
+        <div class="trilha-block">
+          <h3 class="trilha-title">tRIlha</h3>
+          <p class="trilha-mono">CNPq-FUNDED · RESEARCH MENTORSHIP · EAST ZONE, SÃO PAULO</p>
+          <p class="trilha-desc">A research mentorship program for students in low-income public schools in São Paulo's east zone. Founded as a direct extension of my own path — from a housing project without desks to Latin America's top university. Because the teacher who changed my life shouldn't be a lucky exception.</p>
+        </div>
+
+        <div class="coletivos-grid">
+          <div class="col-card" onclick="openOverlay('lelia')">
+            <p class="col-name">Coletivo Negro Lélia Gonzalez</p>
+            <p class="col-desc">Political and cultural organization for Black university students.</p>
+          </div>
+          <div class="col-card" onclick="openOverlay('coligacao')">
+            <p class="col-name">Coligação dos Coletivos</p>
+            <p class="col-desc">Coordination between Black collectives across multiple universities.</p>
+          </div>
+          <div class="col-card" onclick="openOverlay('mnu')">
+            <p class="col-name">MNU · Vogue Brasil</p>
+            <p class="col-desc">Movimento Negro Unificado and media presence on Blackness and politics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════ FAILURE CV ════════════ -->
+    <section class="section failure-section" id="failures">
+      <div class="section-inner">
+        <p class="eyebrow">Failure CV</p>
+        <h2 class="sec-heading">What <em>didn't</em> work.</h2>
+        <p class="failure-quote">
+          "Every CV is a filtered document. Here's the unfiltered version — the attempts, the rejections, the near-misses that shaped everything after."
+        </p>
+        <div>
+          <div class="failure-item">
+            <span class="failure-what">Class representative</span>
+            <p class="failure-lesson">Not elected. First time I understood that representation has to be earned, not assumed.</p>
+          </div>
+          <div class="failure-item">
+            <span class="failure-what">Econoteen — 3rd place</span>
+            <p class="failure-lesson">FEA-USP economics essay competition, 2020. Essay on COVID-19 inequalities. Didn't win — but it opened the window to everything else.</p>
+          </div>
+          <div class="failure-item">
+            <span class="failure-what">ETEC</span>
+            <p class="failure-lesson">The technical school that promised and didn't deliver. I learned what a good school doesn't need to be.</p>
+          </div>
+          <div class="failure-item">
+            <span class="failure-what">Many rejections</span>
+            <p class="failure-lesson">Grants, fellowships, jobs, programs. The map of nos is the map of who I was trying to become.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════ RANDOM FACTS ════════════ -->
+    <section class="section random-section" id="random">
+      <div class="section-inner">
+        <p class="eyebrow">Random facts</p>
+        <h2 class="sec-heading">What I am <em>also</em>.</h2>
+        <div class="facts-bento">
+
+          <div class="fact-card wide">
+            <i class="ti ti-telescope fact-icon" aria-hidden="true"></i>
+            <p class="fact-title">Astrophysics</p>
+            <p class="fact-text">An intellectual trip that started before social sciences. The cosmos as a first language for big questions — structure, origin, scale. It became proof that I can belong in technical worlds. It's also where I learned to sit with questions that don't have answers yet.</p>
+          </div>
+
+          <div class="fact-card">
+            <i class="ti ti-music fact-icon" aria-hidden="true"></i>
+            <p class="fact-title">Music</p>
+            <p class="fact-text">Rhythm, texture, pattern. Listening as a mode of thinking.</p>
+          </div>
+
+          <div class="fact-card">
+            <i class="ti ti-swimming fact-icon" aria-hidden="true"></i>
+            <p class="fact-title">Sports &amp; nature</p>
+            <p class="fact-text">Swimming, strength training, consistency. The body as a long-term practice.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════ CONTACT ════════════ -->
+    <section class="section contact-section" id="contact">
+      <div class="section-inner">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact-headline">Let's <em>work</em><br>together.</h2>
+        <div>
+          <a class="contact-link" href="mailto:gutoalvesgraca@gmail.com">
+            <span class="clink-label">Email</span>
+            <span>gutoalvesgraca@gmail.com</span>
+          </a>
+          <a class="contact-link" href="https://linkedin.com/in/augustoarthur" target="_blank" rel="noopener">
+            <span class="clink-label">LinkedIn</span>
+            <span>linkedin.com/in/augustoarthur</span>
+          </a>
+          <a class="contact-link" href="tel:+5511981224382">
+            <span class="clink-label">Phone</span>
+            <span>(11) 98122-4382</span>
+          </a>
+          <!-- Update the href below with your real GitHub username -->
+          <a class="contact-link" href="https://github.com/" target="_blank" rel="noopener">
+            <span class="clink-label">GitHub</span>
+            <span>github.com/[your-username]</span>
+          </a>
+          <!-- Update with your real Lattes URL -->
+          <a class="contact-link" href="https://lattes.cnpq.br/" target="_blank" rel="noopener">
+            <span class="clink-label">Lattes</span>
+            <span>CNPq Lattes Curriculum</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════ OVERLAY ════════════ -->
+  <div class="overlay" id="overlay" onclick="handleOverlayBg(event)">
+    <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+      <button class="overlay-close" onclick="closeOverlay()" aria-label="Close">✕</button>
+      <p class="overlay-chip" id="ov-chip"></p>
+      <h2 class="overlay-title" id="ov-title"></h2>
+      <div class="overlay-body" id="ov-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ─────────────────────────────────────────
+       OVERLAY DATA
+    ───────────────────────────────────────── */
+    const OD = {
+      ungc: {
+        chip: "UN GLOBAL COMPACT · 2024–25",
+        title: "Building evidence-based management from scratch",
+        body: `<p>The UN Global Compact Brazil is the world's largest corporate sustainability initiative — and all its processes lived in scattered Excel sheets. Different teams gave different versions of the same KPI to the same partner. Every major external report required an outside consultant.</p>
+        <p>I was hired to fix that. We built a three-step system: a common data input platform across the organization, automated monitoring reports for fundraising and projects on human rights, anti-corruption and climate change, and a ticket-based workflow so leadership could request targeted insights on demand.</p>
+        <p>The results became a benchmark in Brazil's UN Monitoring and Evaluation working group. <strong>UNHCR, ILO, and UNICEF requested bilateral meetings.</strong> Hundreds of thousands of reais saved per year.</p>
+        <p>The biggest challenge wasn't technical — it was cultural. I learned that the gap between good decisions and people is rarely a data problem. It's a trust problem. We solved it by making every future user part of the design process from day one.</p>`
+      },
+      clear: {
+        chip: "CLEAR · AUG 2024 – PRESENT",
+        title: "Monitoring reparations. Evaluating policy.",
+        body: `<p>Centre for Learning on Evaluation and Results — a World Bank-affiliated regional M&E hub. My work spans several active projects:</p>
+        <p><strong>Brumadinho:</strong> Monitoring Vale's reparation agreement with municipalities affected by the 2019 dam collapse. Tracking infrastructure projects and generating standardized reports from municipal data.</p>
+        <p><strong>Pé-de-Meia Licenciaturas:</strong> Design evaluation of a federal scholarship program for teacher training.</p>
+        <p><strong>Garantia Safra:</strong> Impact evaluation of a drought insurance program for smallholder farmers — I lead the rural credit analysis component.</p>
+        <p><strong>Cape Verde:</strong> Technical assistance to the government on Strategic Development Plans I and II.</p>
+        <p><strong>Alimentação Saudável (Piauí):</strong> Executive evaluation of a state-level healthy eating program.</p>`
+      },
+      sp: {
+        chip: "SÃO PAULO CITY HALL · 2023–24",
+        title: "Automating public procurement oversight",
+        body: `<p>Intern analyst at the Secretary of Management. I built automated Power BI reports to monitor uptake of the city's new contract management system across municipal units.</p>
+        <p>I also produced data analysis and insights on auctioneer compensation and public procurement efficiency — directly informing policy on how the city buys goods and services.</p>
+        <p>This is where I first worked at scale with Power BI and DAX, building dashboards that non-technical managers could actually use.</p>`
+      },
+      thesis: {
+        chip: "USP UNDERGRADUATE THESIS · 2025",
+        title: "Two Black students per class. That's what the program costs.",
+        body: `<p>Brazil's Programa Ensino Integral (PEI) — the country's largest full-time schooling initiative — was designed to improve school quality. Using a staggered Difference-in-Differences strategy (Callaway &amp; Sant'Anna), I evaluated its effects on student composition in São Paulo's state network.</p>
+        <p>The finding: school results improve, but the program causes two Black students per class to exit. This racial selection effect had not been documented for programs like this in developing countries.</p>
+        <p>I was told by professors that causal inference didn't belong in my major. I spent months finding an advisor who would take the project seriously. The thesis was graded A and invited to USP's official repository.</p>
+        <p>What started as one undergraduate project grew: <strong>FAPESP funded a R$400,000 follow-up project</strong> with three researchers. The first paper — on criminality effects — is under review at <em>World Development</em>. The working paper is available online.</p>`
+      },
+      technical: {
+        chip: "TECHNICAL PRODUCTION · 2025",
+        title: "Monitoring platforms built for real use",
+        body: `<p><strong>PRVN Platform (2025):</strong> Individual consultancy. Built a monitoring platform for Pará's Plano de Recuperação da Vegetação Nativa — the state's native vegetation recovery plan.</p>
+        <p><strong>TCE-ES Municipal System (2025):</strong> Developed through CLEAR. A municipal indicators monitoring platform for the Tribunal de Contas do Espírito Santo — tracking fiscal and service delivery metrics across municipalities.</p>`
+      },
+      climate: {
+        chip: "CLIMATE JUSTICE",
+        title: "Race, territory, and climate risk are the same map",
+        body: `<p>Work with Ará and ICLEI (Local Governments for Sustainability) at the intersection of race, territory, and climate crisis.</p>
+        <p>The communities most affected by climate change are the same ones historically displaced and marginalized. This isn't abstract. The east zone of São Paulo — where I grew up — is one of the hottest urban heat island zones in the city, with the lowest green cover and the least resilience infrastructure. The geography of climate risk maps almost perfectly onto the geography of poverty and race.</p>`
+      },
+      juventude: {
+        chip: "BLACK YOUTH",
+        title: "Organizing, not just representing",
+        body: `<p><strong>Coletivo Negro Lélia Gonzalez</strong> — political and cultural organization for Black university students, named after one of Brazil's most important Black intellectuals and activists.</p>
+        <p><strong>Coligação dos Coletivos</strong> — coordination between Black collectives across multiple universities, building networks and shared political agendas.</p>
+        <p><strong>MNU (Movimento Negro Unificado)</strong> — one of Brazil's oldest Black movement organizations, founded in 1978.</p>
+        <p><strong>Vogue Brasil</strong> — media presence on Blackness, identity, and political representation in fashion.</p>`
+      },
+      lelia: {
+        chip: "SCHOOL",
+        title: "Coletivo Negro Lélia Gonzalez",
+        body: `<p>A political and cultural organization for Black university students. Named after Lélia Gonzalez — scholar, activist, and one of the foundational voices of Afro-Brazilian feminism and intersectional thought.</p>`
+      },
+      coligacao: {
+        chip: "SCHOOL",
+        title: "Coligação dos Coletivos",
+        body: `<p>Coordination between Black student collectives across multiple Brazilian universities. Building solidarity, shared political agendas, and horizontal networks between groups with converging goals.</p>`
+      },
+      mnu: {
+        chip: "SCHOOL",
+        title: "MNU · Vogue Brasil",
+        body: `<p>Movimento Negro Unificado — one of Brazil's longest-running Black movement organizations, founded in 1978 on the steps of the Municipal Theatre in São Paulo. Media presence in Vogue Brasil on Blackness, identity, and political representation in fashion and culture.</p>`
+      }
+    };
+
+    /* ─────────────────────────────────────────
+       OVERLAY FUNCTIONS
+    ───────────────────────────────────────── */
+    function openOverlay(key) {
+      const d = OD[key];
+      if (!d) return;
+      document.getElementById('ov-chip').textContent  = d.chip;
+      document.getElementById('ov-title').textContent = d.title;
+      document.getElementById('ov-body').innerHTML    = d.body;
+      document.getElementById('overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOverlay() {
+      document.getElementById('overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayBg(e) {
+      if (e.target === document.getElementById('overlay')) closeOverlay();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeOverlay();
+    });
+
+    /* ─────────────────────────────────────────
+       SCROLL SPY
+    ───────────────────────────────────────── */
+    const SECTIONS = ['hero','cv','media','advocacy','escola','failures','random','contact'];
+    const dots     = document.querySelectorAll('.dot');
+    const topName  = document.getElementById('topbar-name');
+
+    const scrollObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          dots.forEach(function(d) {
+            d.classList.toggle('active', d.dataset.section === id);
+          });
+          topName.classList.toggle('visible', id !== 'hero');
+        }
+      });
+    }, { threshold: 0.4 });
+
+    SECTIONS.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) scrollObs.observe(el);
+    });
+
+    function goTo(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ─────────────────────────────────────────
+       MEDIA UPLOAD
+    ───────────────────────────────────────── */
+    var slotCount  = 2;
+    var activeSlot = null;
+
+    function triggerUpload(idx) {
+      activeSlot = idx;
+      var input = document.getElementById('file-input');
+      input.value = '';
+      input.onchange = function() { handleFile(input.files[0], idx); };
+      input.click();
+    }
+
+    function handleFile(file, idx) {
+      if (!file) return;
+      var url  = URL.createObjectURL(file);
+      var slot = document.getElementById('slot-' + idx);
+
+      // clear previous content
+      slot.innerHTML = '';
+      slot.classList.add('filled');
+
+      if (file.type.startsWith('video/')) {
+        var v        = document.createElement('video');
+        v.src        = url;
+        v.controls   = true;
+        v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;';
+        slot.appendChild(v);
+      } else {
+        var img     = document.createElement('img');
+        img.src     = url;
+        img.alt     = 'Uploaded media';
+        slot.appendChild(img);
+      }
+
+      var ov = document.createElement('div');
+      ov.className = 'slot-overlay';
+      ov.innerHTML = '<i class="ti ti-replace" style="font-size:22px;color:#F2EDE4;" aria-hidden="true"></i><p class="slot-label" style="color:#F2EDE4;">REPLACE</p>';
+      ov.onclick   = function(e) { e.stopPropagation(); triggerUpload(idx); };
+      slot.appendChild(ov);
+    }
+
+    function addSlot() {
+      var idx  = slotCount++;
+      var grid = document.getElementById('media-grid');
+      var div  = document.createElement('div');
+      div.className = 'media-item';
+      div.innerHTML =
+        '<div class="media-slot" id="slot-' + idx + '" onclick="triggerUpload(' + idx + ')" role="button" aria-label="Upload media slot ' + (idx+1) + '">' +
+          '<i class="ti ti-photo slot-icon" aria-hidden="true"></i>' +
+          '<p class="slot-label">CLICK TO UPLOAD</p>' +
+          '<p class="slot-sub">MP4 · MOV · PNG · JPG</p>' +
+        '</div>' +
+        '<div>' +
+          '<span class="cap-label">CAPTION</span>' +
+          '<input class="cap-input" id="cap-' + idx + '" type="text" placeholder="Caption for this media">' +
+        '</div>';
+      grid.appendChild(div);
+    }
+  </script>
+
+</body>
+</html>
